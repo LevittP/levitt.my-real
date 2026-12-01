@@ -141,7 +141,7 @@ nav {
     margin-top: 8px;
 }
 
-/* ABOUT */
+/* SECTIONS */
 
 .section {
     margin-bottom: 55px;
@@ -152,6 +152,8 @@ nav {
     letter-spacing: -.5px;
     margin-bottom: 17px;
 }
+
+/* ABOUT */
 
 .about {
     background: #111722;
@@ -227,6 +229,64 @@ nav {
     border-radius: 50%;
 }
 
+/* PAGES */
+
+.pages {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.page-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background: #111722;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 9px;
+    transition: .2s;
+}
+
+.page-card:hover {
+    border-color: rgba(113,148,255,.5);
+    transform: translateY(-3px);
+    background: #131d30;
+}
+
+.page-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.page-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    background: rgba(113,148,255,.12);
+    color: #8da8ff;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.page-name {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.page-description {
+    font-size: 10px;
+    color: #8993a6;
+    margin-top: 5px;
+}
+
+.page-arrow {
+    color: #718cff;
+    font-size: 15px;
+}
+
 /* FOOTER */
 
 footer {
@@ -260,7 +320,8 @@ footer a {
         padding: 50px 0;
     }
 
-    .repositories {
+    .repositories,
+    .pages {
         grid-template-columns: 1fr;
     }
 
@@ -291,16 +352,21 @@ footer a {
 
 <div class="container">
 
+<!-- NAVIGATION -->
+
 <nav>
-    <a href="#" class="logo">Levitt<span>P.</span></a>
+    <a href="/" class="logo">Levitt<span>P.</span></a>
 
     <div class="nav-links">
         <a href="#about">About</a>
         <a href="#repositories">Repositories</a>
+        <a href="#pages">Pages</a>
         <a href="https://github.com/LevittP" target="_blank">GitHub ↗</a>
     </div>
 </nav>
 
+
+<!-- PROFILE -->
 
 <section class="profile">
 
@@ -333,6 +399,8 @@ footer a {
 </section>
 
 
+<!-- STATS -->
+
 <section class="stats">
 
     <div class="stat">
@@ -353,6 +421,8 @@ footer a {
 </section>
 
 
+<!-- ABOUT -->
+
 <section class="section" id="about">
 
     <h2>About Me</h2>
@@ -367,6 +437,8 @@ footer a {
 
 </section>
 
+
+<!-- FAVORITE REPOSITORIES -->
 
 <section class="section" id="repositories">
 
@@ -424,14 +496,94 @@ footer a {
 </section>
 
 
+<!-- PAGES -->
+
+<section class="section" id="pages">
+
+    <h2>Pages</h2>
+
+    <div class="pages">
+
+        <a href="/" class="page-card">
+
+            <div class="page-left">
+                <div class="page-icon">⌂</div>
+
+                <div>
+                    <div class="page-name">Home</div>
+                    <div class="page-description">Main page</div>
+                </div>
+            </div>
+
+            <span class="page-arrow">↗</span>
+
+        </a>
+
+
+        <a href="/schoolremotepc" class="page-card">
+
+            <div class="page-left">
+                <div class="page-icon">▣</div>
+
+                <div>
+                    <div class="page-name">SchoolRemotePC</div>
+                    <div class="page-description">Information and downloads</div>
+                </div>
+            </div>
+
+            <span class="page-arrow">↗</span>
+
+        </a>
+
+
+        <a href="/scripts" class="page-card">
+
+            <div class="page-left">
+                <div class="page-icon">⌘</div>
+
+                <div>
+                    <div class="page-name">Scripts</div>
+                    <div class="page-description">My scripts</div>
+                </div>
+            </div>
+
+            <span class="page-arrow">↗</span>
+
+        </a>
+
+
+        <a href="/contact" class="page-card">
+
+            <div class="page-left">
+                <div class="page-icon">✉</div>
+
+                <div>
+                    <div class="page-name">Contact</div>
+                    <div class="page-description">Get in touch</div>
+                </div>
+            </div>
+
+            <span class="page-arrow">↗</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
 <footer>
 
     <div class="footer-content">
+
         <p>LevittP</p>
 
         <a href="https://github.com/LevittP" target="_blank">
             GitHub ↗
         </a>
+
     </div>
 
 </footer>
@@ -440,6 +592,8 @@ footer a {
 
 
 <script>
+
+// GITHUB PROFILE
 
 async function loadGitHub() {
 
@@ -468,6 +622,8 @@ async function loadGitHub() {
 
 }
 
+
+// REPOSITORY INFORMATION
 
 async function loadRepo(name, descriptionId, languageId) {
 
